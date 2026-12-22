@@ -76,14 +76,14 @@ tasks.compileKotlin {
 
 intellijPlatform {
     pluginVerification {
-        cliPath = File("./libs/verifier-cli-1.409-all.jar") // https://github.com/JetBrains/intellij-plugin-verifier/releases
+        cliPath = File("./libs/verifier-cli-1.411-all.jar") // https://github.com/JetBrains/intellij-plugin-verifier/releases
         ides {
-            create(IntelliJPlatformType.Rider, "2026.2")
+            create(IntelliJPlatformType.Rider, "2026.3")
         }
     }
 
     signing {
-        cliPath = File("./libs/marketplace-zip-signer-cli-0.1.43.jar") // https://github.com/JetBrains/marketplace-zip-signer/releases
+        cliPath = File("./libs/marketplace-zip-signer-cli-0.1.45.jar") // https://github.com/JetBrains/marketplace-zip-signer/releases
         certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
         privateKey = providers.environmentVariable("PRIVATE_KEY")
         password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
@@ -150,7 +150,7 @@ tasks.buildPlugin {
             into("${rootDir}/output")
         }
 
-        // TODO: See also org.jetbrains.changelog: https://github.com/JetBrains/gradle-changelog-plugin
+        // https://github.com/JetBrains/gradle-changelog-plugin
         val changelogText = file("${rootDir}/CHANGELOG.md").readText()
         val changelogMatches = Regex("(?s)(-.+?)(?=##|$)").findAll(changelogText)
         val changeNotes = changelogMatches.map {
@@ -177,7 +177,7 @@ tasks.runIde {
 }
 
 tasks.patchPluginXml {
-    // TODO: See also org.jetbrains.changelog: https://github.com/JetBrains/gradle-changelog-plugin
+    // https://github.com/JetBrains/gradle-changelog-plugin
     val changelogText = file("${rootDir}/CHANGELOG.md").readText()
     val changelogMatches = Regex("(?s)(-.+?)(?=##|\$)").findAll(changelogText)
 
@@ -193,7 +193,7 @@ tasks.prepareSandbox {
     val dllFiles = listOf(
         "$outputFolder/${DotnetPluginId}.dll",
         "$outputFolder/${DotnetPluginId}.pdb",
-        // TODO: add additional assemblies
+        // add additional assemblies
     )
 
     dllFiles.forEach { f ->
