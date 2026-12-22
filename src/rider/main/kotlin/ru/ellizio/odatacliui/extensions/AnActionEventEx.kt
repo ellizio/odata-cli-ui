@@ -30,7 +30,7 @@ fun AnActionEvent.toMetadata(): ActionMetadata? {
         descriptor = entity.parentEntity!!.descriptor as RdProjectDescriptor
     }
     else {
-        throw IllegalStateException("Selected item not supported")
+        throw IllegalStateException("Selected item is not supported")
     }
 
     val projectPath = (descriptor.location as RdCustomLocation).customLocation.value
